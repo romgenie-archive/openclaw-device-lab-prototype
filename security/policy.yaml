@@ -1,0 +1,14 @@
+# CompleteTech LLC · Device Lab · Isolated HTTPS catalog
+version: 1
+network_policies:
+  inventory:
+    name: inventory
+    endpoints:
+      - host: devices.test
+        port: 8443
+        enforcement: enforce
+        protocol: rest
+        rules:
+          - allow:
+              method: GET
+              path: /v1/devices
