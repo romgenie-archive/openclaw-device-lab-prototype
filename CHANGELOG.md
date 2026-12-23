@@ -49,3 +49,15 @@ All 46 standard-library tests passed, including the new numbering and report tes
 Updated the GitHub About description and eight topics. Applied the [label reference](.github/labels.json) to the private repository. Renamed eight aliases in place, kept two matching labels and added 43. GitHub returned all 53 names, colors and descriptions as expected. Existing label identities survived the renames.
 
 Added [three issue forms](.github/ISSUE_TEMPLATE), a pull request checklist, [triage examples](docs/TRIAGE.md), [contribution steps](CONTRIBUTING.md), [support](SUPPORT.md) and [private reporting instructions](SECURITY.md). The forms ask for synthetic examples and keep machine identifiers and private run data out of issues.
+
+## 008 · 23 December 2026 UTC · OpenClaw Device Lab on GitHub
+
+The [landing page](README.md) now follows a single decision from the capacity screen to the original receipt after an SSH disconnect. Added the [guide index](docs/README.md), a verified [scripted replay capture](docs/images/replay.png), an original icon, a banner, a project card, local badges and a [social preview file](assets/social-preview.png). The [artwork record](docs/ARTWORK.md) identifies the source files, logo checks and usage restrictions. Updated [credits](docs/CHALLENGE.md) to include editorial and design assistance.
+
+The repository remains private. The owner opted into automatic deletion of merged pull request branches. GitHub confirmed that the setting changed from disabled to enabled. The preview file is available in Git. GitHub has no custom preview configured for this repository.
+
+The GitHub Showcase review passed all applicable checks. The icon requires a light panel in dark mode, so the guide points readers to the composed card. Both footer masters matched their reference bytes. Regenerating the scripted OC-012 report reproduced the original file. The first screenshot test missed an uppercase heading. A case-insensitive check verified the original text without changing the report.
+
+Headless Chromium loaded all six README images and the expected footer at 320, 390 and 1,440 pixels in both themes. The review used GitHub-rendered Markdown with local assets. The unauthenticated link scan could not access private pages. Authenticated checks confirmed the workflow, issue settings, label list, template files and pinned brand revision. The three issue forms and chooser passed schema validation. The signed-in chooser itself was outside the browser review. The npm link now points to its documentation.
+
+All 46 unit tests, five isolated OpenShell checks, five SSH checks and the plugin and launcher syntax checks passed. No model call or physical device connection was needed for the replay capture.

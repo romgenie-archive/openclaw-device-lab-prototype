@@ -1,0 +1,159 @@
+{
+ "config_sha256": "6e00f7170ab80f38f228f748e7ca8527f7e35781a8496cdcf3208df0498b357e",
+ "evidence": {
+  "config_sha256": "6e00f7170ab80f38f228f748e7ca8527f7e35781a8496cdcf3208df0498b357e",
+  "inputs": {
+   "description": "Build OpenClaw device profiles from inventory protected by NVIDIA OpenShell and verify staged plans over SSH.",
+   "icon_sha256": "8d8178c637f33d7e1b1ad42da87b9dbdfce0c3308ba1df55b8a7c9ffec471e55",
+   "language": "Python",
+   "license": null,
+   "override_sha256": "d60455c3a1e4de9a74f720ade8c593b3cc551470226b3c5ad3c4b1208f039093",
+   "owner": "CompleteTech-Hackathon-Submissions",
+   "repo": "openclaw-device-lab",
+   "topics": [
+    "automation",
+    "bubblewrap",
+    "completetech",
+    "nvidia-openshell",
+    "openclaw",
+    "plugin",
+    "python",
+    "ssh"
+   ],
+   "type": "workspace",
+   "visibility": "private"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "0b3953954849528987743b690199e1378b4f92ea2e9160c05b0c795aed67aa1a"
+   },
+   "docs/architecture.svg": {
+    "sha256": "2312572b534ffdd2245662641cf420b2400ca305345cf07279e42cb384e4bf9d"
+   },
+   "docs/images/badges/language-python.svg": {
+    "sha256": "0c800ca398c6b69f99b554ae2aac0a70b9f2013f58bd4dabfb5116d9e434bd4f"
+   },
+   "docs/images/badges/type-plugin.svg": {
+    "sha256": "16aafa1e28a06b1e6433160acfd21092e29438d5a19f9222ae5ee04a181a463c"
+   },
+   "docs/images/banner.png": {
+    "sha256": "594dd7ecb17e4aeecbf19a4309a357911ca9f4e4874fdde10444c9fc6b634e18"
+   },
+   "docs/images/card.svg": {
+    "sha256": "56aacf5e9e7ac3030a8cf3e757ad06db468b02e1b53a05ba2ed2aadefb9b86c5"
+   },
+   "docs/images/replay.png": {
+    "sha256": "16237dff95ff2cde753ee297e32188812bb51446b2832680bf30caef6e3e4867"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "e1b249ecb8df5701088d1009a6e7a6e87f04abd25ad7cb29688f8f195083daf6",
+ "inputs": {
+  "description": "Build OpenClaw device profiles from inventory protected by NVIDIA OpenShell and verify staged plans over SSH.",
+  "icon_sha256": "8d8178c637f33d7e1b1ad42da87b9dbdfce0c3308ba1df55b8a7c9ffec471e55",
+  "language": "Python",
+  "license": null,
+  "override_sha256": "d60455c3a1e4de9a74f720ade8c593b3cc551470226b3c5ad3c4b1208f039093",
+  "owner": "CompleteTech-Hackathon-Submissions",
+  "repo": "openclaw-device-lab",
+  "topics": [
+   "automation",
+   "bubblewrap",
+   "completetech",
+   "nvidia-openshell",
+   "openclaw",
+   "plugin",
+   "python",
+   "ssh"
+  ],
+  "type": "workspace",
+  "visibility": "private"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 198798,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      191.4,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "NVIDIA OpenShell"
+    },
+    {
+     "box": [
+      723.4,
+      257.9,
+      92.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "5 tools"
+    },
+    {
+     "box": [
+      828.1,
+      257.9,
+      66.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "SSH"
+    }
+   ],
+   "fingerprint": "e1b249ecb8df5701088d1009a6e7a6e87f04abd25ad7cb29688f8f195083daf6",
+   "icon_source": "override",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1508025164,
+   "scale": 2,
+   "sha256": "594dd7ecb17e4aeecbf19a4309a357911ca9f4e4874fdde10444c9fc6b634e18"
+  },
+  "card.svg": {
+   "bytes": 25147,
+   "fingerprint": "e1b249ecb8df5701088d1009a6e7a6e87f04abd25ad7cb29688f8f195083daf6",
+   "repository_id": 1508025164,
+   "sha256": "56aacf5e9e7ac3030a8cf3e757ad06db468b02e1b53a05ba2ed2aadefb9b86c5"
+  }
+ },
+ "provenance": {
+  "fingerprint": "e1b249ecb8df5701088d1009a6e7a6e87f04abd25ad7cb29688f8f195083daf6",
+  "first_run_at": "2026-12-23T03:46:21Z",
+  "last_changed_at": "2026-12-23T03:46:21Z",
+  "last_run_at": "2026-12-23T03:46:21Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/architecture.svg",
+   "docs/images/badges/language-python.svg",
+   "docs/images/badges/type-plugin.svg",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/replay.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Hackathon-Submissions/openclaw-device-lab",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

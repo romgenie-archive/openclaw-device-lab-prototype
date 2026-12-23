@@ -1,0 +1,12 @@
+for: CompleteTech-Hackathon-Submissions/openclaw-device-lab
+type: plugin
+variant: C
+icon: assets/icon.png
+category: OpenClaw plugin
+subtitle: Choose a setup that fits the device. Verify the plan after an SSH disconnect.
+chips:
+  key:
+    - NVIDIA OpenShell
+  attrs:
+    - 5 tools
+    - SSH
