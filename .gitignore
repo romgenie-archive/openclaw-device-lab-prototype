@@ -43,3 +43,12 @@ PROMPT_*.md
 *.tar.gz
 *.zip
 .DS_Store
+
+# Private operator and bridge inputs always belong outside the checkout.
+operator.txt
+request-*.json
+response-*.json
+validate.request
+validate.response
+turns/
+.ruff_cache/

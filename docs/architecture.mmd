@@ -47,4 +47,7 @@ sequenceDiagram
     T-->>G: SHA-256 receipt
     G->>T: 05 · verify_reconnect · restart the SSH service
     T-->>G: Same plan and receipt after reconnect
+    opt Operator has supplied a trusted SSH alias
+        Note over G,C: Operator checks the rendered config in a volatile profile<br/>on the physical host and returns the verified digest
+    end
     Note over G,T: Only the lab service restarts. The physical laptop stays online.

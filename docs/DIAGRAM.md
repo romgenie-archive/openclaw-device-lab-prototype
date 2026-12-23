@@ -23,6 +23,8 @@ The lab answers a practical question before installation. Given a device profile
 | 04 | `stage_device_setup` | The controller checks the build digest, confirms the device inventory is unchanged and verifies the target is empty. The SSH target stores an inert plan and returns its SHA-256 digest. |
 | 05 | `verify_reconnect` | The controller stops the lab SSH service, observes a failed connection, restarts the service and compares the stored plan, receipt and inventory. It sends no second staging request. |
 
+With [optional SSH validation](REMOTE.md), the operator process can also return a checked CLI result for the exact generated configuration from the physical host. This separate connection uses an ephemeral profile. The service restart in step 05 is always confined to the sandbox.
+
 The [OpenShell policy](../security/policy.yaml) governs the mock HTTPS catalog. The [SSH server](../transport/server.py) separately limits operations to inventory, plan staging and status. The [controller](../controller/operations.py) checks their results in order. A matching receipt proves the staged data survived that service restart. A physical reboot, installation and model performance each need their own evidence.
 
 ## Redraw the sequence

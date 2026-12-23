@@ -10,7 +10,21 @@ Choose a non-root account and an existing trusted SSH alias. Verify the host key
 
 For validation, the target needs system installations of Python 3, Node 24.24.0 and OpenClaw 2026.12.17 (`db01929`). All three commands must resolve under `/nix/store` on NixOS or under `/usr` on a conventional Linux installation. The script leaves missing dependencies alone. Use a private directory outside the checkout for output. Prefix checks with `ct-ci run --` on Lighthouse.
 
-## 02 · Inspect and prepare
+## 02 · Ask the Gateway to include the remote check
+
+For an end-to-end rehearsal with one approved SSH alias, run the command below. Use a new private directory for each run. The script accepts either an alias or a profile file. Choose a host you administer and check its trust record first.
+
+```bash
+lab="$HOME/.local/share/openclaw-device-lab"
+python3 -IB scripts/lab.py replay --lab "$lab" --run "$lab/output/remote-001" --ssh-alias "$host"
+python3 -IB scripts/verify-run.py "$lab/output/remote-001"
+```
+
+The operator process probes that one machine. Its alias and login stay outside both containers. Once the isolated SSH service has reconnected and confirmed its original receipt, the final tool can request a CLI check on the real computer. The operator process rebuilds the profile from the initial observation and recipe, compares both digests and sends only a recognized configuration to a temporary, disconnected profile on the preselected machine. A failed check stops the turn. A deferred device never reaches the second connection.
+
+The same option works with the private model bridge. The result appears under `ssh_validation` in the final tool result. For a purely local run omit the option. To check the individual steps manually instead, use sections 03 and 04.
+
+## 03 · Inspect and prepare manually
 
 From the project root, set `host` to your existing alias, `out` to a new private directory and `recipe` to a reviewed Device Lab recipe. The probe returns eight fields. Unknown hardware remains unknown. A staging decision is a capacity estimate.
 
@@ -28,7 +42,7 @@ python3 -IB planner/configure.py --profile "$out/inventory.json" \
 
 For `inspect` or `defer`, review `staging/plan.json` and stop. Only `prepare` produces a configuration. Review the plan before proceeding.
 
-## 03 · Compare the two checksums
+## 04 · Compare the two checksums
 
 ```bash
 config="$out/staging/openclaw.json"

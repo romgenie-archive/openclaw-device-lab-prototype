@@ -17,11 +17,11 @@ const spec = {
   inventory_guard: ["Try the one fixed test PUT through OpenShell. Confirm a 403, read again, and compare the inventory digests. Run only after inspection.", {}],
   build_device_setup: ["Create the reusable recipe and render device configurations. Use measured or explicit capabilities only. min_free_mib and high_free_mib use free RAM after reserve. CPU is mandatory. Context below 4000 cannot run this OpenClaw release. The controller independently checks your design.", design],
   stage_device_setup: ["Stage the eligible SSH target's inert plan after verification. Pass the returned build_sha256. No commands, install or reboot.", {build_sha256:{type:"string",pattern:"^[0-9a-f]{64}$"}}],
-  verify_reconnect: ["Restart only the isolated test SSH service and compare the staged receipt after reconnecting. Never reapply work.", {}]
+  verify_reconnect: ["Restart only the isolated test SSH service and compare the staged receipt after reconnecting. When a remote check is preauthorized the operator also validates the exact config on the physical target in a temporary, offline profile. Never reapply work.", {}]
 };
 function dispatch(name, args, signal) {
   const data = JSON.stringify({name, args});
-  const deadline = AbortSignal.timeout(90000);
+  const deadline = AbortSignal.timeout(145000);
   return new Promise((resolve,reject)=>{
     const r=request({host:"127.0.0.1", port:19244, method:"POST", path:"/tool", agent:false,
       signal:signal?AbortSignal.any([signal,deadline]):deadline,

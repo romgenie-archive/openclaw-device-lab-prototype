@@ -10,5 +10,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Check platform fixtures
-        run: python3 -B -m unittest probe.test_detect planner.test_planner
+      - name: Check portable profiles, controller rules and evidence replay
+        run: >-
+          python3 -B -m unittest probe.test_detect planner.test_planner
+          controller.test_workflow controller.test_evidence controller.test_operator
+      - name: Check the plugin and launchers
+        run: |
+          node --check plugin/index.mjs
+          for file in scripts/*.sh security/*.sh transport/*.sh; do bash -n "$file"; done
