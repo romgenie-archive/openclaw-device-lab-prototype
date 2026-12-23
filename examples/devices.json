@@ -1,0 +1,9 @@
+{
+  "light-laptop": {"os":"windows","arch":"x86_64","form":"laptop","cores":4,"ram_mib":8192,"free_mib":2560,"accelerator":"none","vram_mib":null},
+  "windows-workstation": {"os":"windows","arch":"x86_64","form":"desktop","cores":16,"ram_mib":32768,"free_mib":21760,"accelerator":"cuda","vram_mib":12288},
+  "apple-laptop": {"os":"macos","arch":"arm64","form":"laptop","cores":10,"ram_mib":24576,"free_mib":14600,"accelerator":"metal","vram_mib":null},
+  "amd-desktop": {"os":"linux","arch":"x86_64","form":"desktop","cores":20,"ram_mib":65536,"free_mib":46920,"accelerator":"rocm","vram_mib":16384},
+  "arm-server": {"os":"linux","arch":"arm64","form":"server","cores":12,"ram_mib":16384,"free_mib":10240,"accelerator":"none","vram_mib":null},
+  "small-gpu": {"os":"linux","arch":"x86_64","form":"desktop","cores":8,"ram_mib":32768,"free_mib":18000,"accelerator":"cuda","vram_mib":2048},
+  "unknown-device": {"os":"unknown","arch":"unknown","form":"unknown","cores":null,"ram_mib":null,"free_mib":null,"accelerator":"unknown","vram_mib":null}
+}
