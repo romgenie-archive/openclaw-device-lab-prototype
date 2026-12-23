@@ -1,0 +1,18 @@
+{
+    "context_high": 8192,
+    "context_low": 4096,
+    "desktop_threads": 6,
+    "enabled_backends": [
+        "cpu",
+        "cuda",
+        "rocm",
+        "metal"
+    ],
+    "high_free_mib": 16384,
+    "laptop_threads": 3,
+    "min_free_mib": 6144,
+    "min_vram_mib": 8192,
+    "reserve_mib": 3072,
+    "server_threads": 8,
+    "workload": "local-inference"
+}

@@ -7,7 +7,7 @@ set -euo pipefail
 }
 cd "$(dirname "$0")/.."
 # Login and host verification stay with the SSH operator outside the agent.
-exec ssh -T -oBatchMode=yes -oStrictHostKeyChecking=yes -oClearAllForwardings=yes \
+exec ssh -T -oBatchMode=yes -oStrictHostKeyChecking=yes -oUpdateHostKeys=no -oClearAllForwardings=yes \
     -oForwardAgent=no -oForwardX11=no -oPermitLocalCommand=no -oConnectTimeout=8 \
     -oControlMaster=no -oControlPath=none -oServerAliveInterval=10 -oServerAliveCountMax=2 "$1" '
     set -eu

@@ -17,3 +17,15 @@ Protect a mock HTTPS inventory with NVIDIA OpenShell Supervisor 0.1.13. Five che
 Compile an explicit recipe against the eight device fields. Leave unknown resources unallocated and defer a constrained machine. Export a loopback-only staging configuration only when the memory screen passes. The optional SSH probe runs in a disposable, disconnected Bubblewrap container behind a pre-verified SSH login. It writes no files to the target.
 
 Nineteen isolated probe and planner checks passed. A Linux target returned the expected eight fields with GPU support marked unknown. Memory estimates alone cannot establish model compatibility.
+
+## 004 · 23 December 2026 UTC · Reproducible private installation
+
+Add a non-root installer, hash-pinned SSH wheels and a clean Gateway check. The optional remote validator accepts only an exact Device Lab configuration and runs in a temporary filesystem. Both remote scripts keep SSH host-key updates disabled.
+
+The installer passed in a disposable directory with a space in its name. It checked the Node binary, runtime lock, OpenShell supervisor and policy digests, installed 338 npm packages with lifecycle scripts disabled, checked all five Python wheels, validated the fresh OpenClaw profile and reached a healthy Gateway. Three supported config templates passed the local input check. Five invalid cases were rejected. The installed service profile remains outside the lab.
+
+### Native agent run and SSH handoff
+
+The Gateway registered five tools. The initial model turn stopped during configuration validation when a process in another PID namespace could not confirm the Gateway state lock. Candidate validation now uses a separate temporary state directory. A new GPT-6.3 Astra Max turn via the file adapter authored the [recipe](examples/recipe.json) and completed all five calls. The controller matched each native call, argument, result and final answer against the Gateway history.
+
+Six profiles passed a memory screen, one was deferred and one required inspection. The agent saw OpenShell deny a write with HTTP 403 between two identical reads. The SSH service was stopped, the disconnect observed and the staged plan verified on reconnect with no second write. An optional read-only check also verified one generated config against the installed OpenClaw CLI on a Linux laptop using disposable storage. No model was loaded on a target, no existing deployment was changed and no host rebooted.

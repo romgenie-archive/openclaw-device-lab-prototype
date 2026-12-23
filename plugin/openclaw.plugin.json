@@ -1,0 +1,10 @@
+{
+  "id": "device-lab",
+  "name": "CompleteTech LLC Device Lab",
+  "description": "Plan a portable local model setup and test its protected inventory and SSH receipt.",
+  "version": "0.1.0",
+  "contracts": {
+    "tools": ["device_inventory", "inventory_guard", "build_device_setup", "stage_device_setup", "verify_reconnect"]
+  },
+  "configSchema": {"type":"object","properties":{},"additionalProperties":false}
+}

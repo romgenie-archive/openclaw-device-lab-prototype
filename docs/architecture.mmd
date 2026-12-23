@@ -1,0 +1,50 @@
+---
+config:
+  theme: base
+  themeVariables:
+    darkMode: true
+    background: "#0F172A"
+    fontFamily: "Poppins, system-ui, sans-serif"
+    primaryColor: "#001F3F"
+    primaryTextColor: "#F8FAFC"
+    lineColor: "#00A7FD"
+    actorBkg: "#001F3F"
+    actorBorder: "#00A7FD"
+    actorTextColor: "#F8FAFC"
+    actorLineColor: "#0081ED"
+    signalColor: "#00A7FD"
+    signalTextColor: "#F8FAFC"
+    noteBkgColor: "#001F3F"
+    noteBorderColor: "#005ADD"
+    noteTextColor: "#F8FAFC"
+  sequence:
+    showSequenceNumbers: false
+    mirrorActors: false
+    actorMargin: 68
+    width: 198
+    messageMargin: 34
+---
+sequenceDiagram
+    accTitle: CompleteTech LLC · OpenClaw Device Lab
+    accDescr: Five OpenClaw calls read an inventory, verify a blocked write, compile a setup, stage its plan and check the receipt after the isolated SSH service restarts.
+    participant G as OpenClaw Gateway
+    participant P as NVIDIA OpenShell
+    participant C as Setup compiler
+    participant T as SSH target container
+    Note over G,P: Local adapter to OpenAI GPT-6.3 Astra at Max effort<br/>or a scripted replay
+    Note over C,T: Eight fields from a fixture or an operator's<br/>read-only SSH probe on a Linux laptop
+    G->>T: Read the isolated target profile
+    T-->>G: Eight device fields
+    G->>P: 01 · device_inventory
+    P-->>G: GET /v1/devices · 200
+    G->>P: 02 · inventory_guard
+    P--xG: PUT /v1/devices · 403
+    G->>P: Read again
+    P-->>G: Same digest and zero writes at the origin
+    G->>C: 03 · build_device_setup
+    C-->>G: Decisions per device and a build digest
+    G->>T: 04 · stage_device_setup · eligible plan only
+    T-->>G: SHA-256 receipt
+    G->>T: 05 · verify_reconnect · restart the SSH service
+    T-->>G: Same plan and receipt after reconnect
+    Note over G,T: Only the lab service restarts. The physical laptop stays online.
