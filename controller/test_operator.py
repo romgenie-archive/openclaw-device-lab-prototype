@@ -9,7 +9,30 @@ from unittest.mock import patch
 
 from controller.operator import approve, inspect
 from planner import build
+from scripts.lab import allocate
 from transport.protocol import decode, digest, encode
+
+
+class NumberedMessages(unittest.TestCase):
+    def test_fresh_and_interrupted_numbers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            lab = Path(folder)
+            registered = allocate(lab, "bridge")
+            self.assertEqual(registered.name, "OC-001")
+            (registered / "operator.txt").write_text("original request")
+            self.assertEqual(allocate(lab, "replay").name, "OC-002")
+            self.assertEqual(allocate(lab, "check").name, "check-001")
+            self.assertEqual(allocate(lab, "bridge").name, "OC-003")
+            self.assertEqual((registered / "operator.txt").read_text(), "original request")
+            self.assertEqual(registered.stat().st_mode & 0o077, 0)
+
+    def test_output_must_be_private(self):
+        with tempfile.TemporaryDirectory() as folder:
+            unsafe = Path(folder) / "output"
+            unsafe.mkdir()
+            unsafe.chmod(0o755)
+            with self.assertRaises(ValueError):
+                allocate(Path(folder), "bridge")
 
 
 class OperatorTest(unittest.TestCase):

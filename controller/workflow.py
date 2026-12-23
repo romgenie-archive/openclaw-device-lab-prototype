@@ -237,9 +237,8 @@ def verify_history(history, ops, reply):
 
 
 def run(oc, target, profile, mode, remote=False):
-    if mode == "replay":
-        (RESULT / "operator.txt").write_text(REPLAY)
     prompt = (RESULT / "operator.txt").read_text().strip()
+    require(mode == "bridge" or prompt == REPLAY, "Unexpected replay message")
     catalog = {"ssh-target": profile, **decode((EXAMPLES / "devices.json").read_bytes())}
     with protect(
         Path("/tmp"),

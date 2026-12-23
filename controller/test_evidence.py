@@ -160,6 +160,46 @@ class Evidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def render(self, destination, sha):
+        return subprocess.run(
+            [
+                sys.executable,
+                "-IB",
+                BASE / "scripts/report.py",
+                self.root,
+                "--out",
+                destination,
+                "--sha256",
+                sha,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=False,
+        )
+
+    def test_public_projection_is_deterministic_and_excludes_private_values(self):
+        self.fixture(bridge=True, remote=True)
+        expected = fingerprint(self.data)
+        first, second = self.root / "one.html", self.root / "two.html"
+        for destination in (first, second):
+            self.assertEqual(self.render(destination, expected).returncode, 0)
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        body = first.read_text()
+        self.assertIn("PUT 403", body)
+        self.assertIn("Model bridge", body)
+        self.assertIn("temporary profile", body)
+        for private in (REPLAY, self.data["response"], self.data["receipt"], str(self.root)):
+            self.assertNotIn(private, body)
+
+    def test_no_report_on_mismatch_and_no_ssh_on_deferral(self):
+        self.fixture(defer=True)
+        destination = self.root / "low.html"
+        self.assertNotEqual(self.render(destination, "f" * 64).returncode, 0)
+        self.assertFalse(destination.exists())
+        self.assertEqual(self.render(destination, fingerprint(self.data)).returncode, 0)
+        self.assertIn("skipped staging", destination.read_text())
+
     def test_no_unsafe_files_or_privacy_leak(self):
         self.fixture()
         (self.root / "recipe.json").write_text('{"private":true,"private":false}')

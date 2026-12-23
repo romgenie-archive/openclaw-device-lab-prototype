@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CompleteTech LLC · OpenClaw Device Lab</title>
+<script>
+const system = matchMedia("(prefers-color-scheme: dark)");
+let mode = "system";
+try { mode = localStorage.getItem("ct-theme") || "system"; } catch {}
+function apply(value) {
+  mode = ["dark","light"].includes(value) ? value : "system";
+  document.documentElement.dataset.theme = mode === "system" ? (system.matches ? "dark" : "light") : mode;
+  try { localStorage.setItem("ct-theme",mode); } catch {}
+}
+apply(mode);
+system.addEventListener("change", () => apply(mode));
+</script>
+<style>
+:root{--paper:#f8fafc;--text:#0f172a;--card:#fff;--muted:#334155;--accent:#005add;--warn:#654100;--line:#b6c7db;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+[data-theme=dark]{--paper:#0f172a;--text:#f8fafc;--card:#001f3f;--muted:#d4e0ee;--accent:#00a7fd;--warn:#ffc300;--line:#446489;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.6 Poppins,system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1152px,92%);margin:auto}header,footer,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+header,footer{padding:1.3rem 0}header{font-weight:700}label,select{font:600 .9rem var(--mono)}select{min-height:44px;padding:0 .75rem;border:1px solid var(--muted);background:var(--card);color:var(--text);border-radius:.45rem}
+label{display:inline-flex;align-items:center;gap:.6rem}a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;top:-200px;background:var(--card);padding:1rem;z-index:1}.skip:focus{top:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#001f3f;color:#f8fafc;border-radius:1rem;padding:clamp(1.3rem,4vw,3.4rem);border-bottom:5px solid #00a7fd}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#00a7fd55 1px,transparent 1.5px) 0 0/16px 16px;mask-image:linear-gradient(100deg,transparent 60%,#000)}
+.eyebrow,.status,small{font:700 .86rem/1.55 var(--mono);letter-spacing:.05em}.eyebrow,.status{color:var(--accent);text-transform:uppercase}.hero .eyebrow{color:#ffc300}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}h1{max-width:20ch;font-size:clamp(2rem,4.9vw,4.25rem);margin:.35em 0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}h3{font-size:1.3rem}p{max-width:73ch}.hero p{max-width:60ch}
+.stats,.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stats{margin-top:2rem}.stats div{border-top:1px solid #00a7fd;padding-top:.5rem}.stats strong{display:block;font:700 2.1rem/1.2 var(--mono)}
+section+section{margin-top:2.5rem}.checks{grid-template-columns:1fr 1fr}.checks article,details{border:1px solid var(--line);border-radius:.8rem;background:var(--card)}
+article{padding:clamp(1rem,2vw,1.8rem)}article h3{margin:.65em 0}article p,.intro,.case p,footer{color:var(--muted)}article p+p{margin-top:.65rem}
+.events{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;font:700 1rem var(--mono);margin:.9rem 0}
+.events span{color:var(--accent);border-bottom:3px solid currentColor}.events .denied,[data-state=defer] .status,[data-state=inspect] .status{color:var(--warn)}
+.intro{margin:.75rem 0 1rem}details{margin:.4rem 0}summary{padding:1rem;cursor:pointer;font-weight:700;min-height:48px}
+summary:hover{text-decoration:underline;text-underline-offset:.25em}summary:focus-visible{border-radius:.65rem}
+.case summary{display:grid;grid-template-columns:1.1rem 1.25fr .62fr 1.75fr 1fr;align-items:center;gap:.8rem;list-style:none}
+.case summary::-webkit-details-marker{display:none}.case summary:before{content:"+";color:var(--accent);font:700 1.3rem var(--mono)}
+.case[open] summary:before{content:"−"}.case p{padding:0 1rem 1rem 3rem}.spec{font:500 .94rem/1.5 var(--mono)}
+meter{width:100%;height:1.1rem;appearance:none;border:none;background:none}
+meter::-webkit-meter-bar{background:var(--line);height:.5rem;border:none}
+meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#005add,#00a7fd)}
+meter::-moz-meter-bar{background:var(--accent)}.diagram{margin:2rem 0}
+svg{display:block;width:100%;height:auto;border-radius:0 0 .75rem .75rem}
+footer{border-top:1px solid var(--line);font-size:.9rem;margin-top:2rem}
+@media(max-width:850px){.case summary{grid-template-columns:1.1rem 1fr auto}.spec,meter{grid-column:2/-1}.checks{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:470px){.case summary{grid-template-columns:1.1rem 1fr;gap:.25rem .6rem}.status{grid-column:2}.case p{padding-left:2.7rem}.stats{font-size:.85rem}.status{font-size:.8rem}}
+@media print{select,label,.skip{display:none}body{print-color-adjust:exact}article,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#plans">Skip to device plans</a>
+<header><span>CompleteTech LLC · OpenClaw Device Lab</span><label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<main>
+<section class="hero">
+<div class="eyebrow">$mode · Gateway digest matched</div>
+<h1>$title</h1>
+<p>OpenClaw checked $count device profiles in $calls tool calls. It validated $configs distinct configurations. Memory estimates alone cannot establish model fit.</p>
+<div class="stats"><div><strong>$prepare</strong>Prepare</div><div><strong>$defer</strong>Defer</div><div><strong>$inspect</strong>Inspect</div><div><strong>0</strong>Inventory writes</div></div>
+</section>
+<section class="checks" aria-label="Verification results">
+<article>
+<span class="eyebrow">01 · NVIDIA OpenShell</span>
+<h3>Read access held under a write attempt</h3>
+<div class="events"><span>GET 200</span> → <span class="denied">PUT 403</span> → <span>GET 200</span></div>
+<p>The test write never reached the mock inventory server. The two reads returned identical SHA-256 digests. OpenShell enforced this boundary on the HTTPS catalog.</p>
+</article>
+<article><span class="eyebrow">02 · SSH transport</span>
+<h3>Sandbox and device checks</h3>
+<p>$stage</p><p>$remote</p>
+</article>
+</section>
+<section id="plans" tabindex="-1">
+<div class="bar"><h2>Device plans</h2>
+<label>Show<select id="filter"><option value="all">All profiles</option><option value="prepare">Prepare</option><option value="defer">Defer</option><option value="inspect">Inspect</option></select></label></div>
+<p class="intro">After reserving $reserve MiB, the recipe requires $minimum MiB of free RAM. Bars show planned context against a ceiling of $upper tokens. Expand a row for its next check.</p>
+<small id="shown" role="status">$count profiles</small>
+$rows
+</section>
+<details class="diagram"><summary>Explore the five-call workflow for an eligible target</summary>$architecture</details>
+<section>
+<h2>What the record proves</h2>
+<p class="intro">$model The saved results agree with the compiler and the supplied digest. Performance, accelerator dispatch and recovery from a physical reboot remain untested.</p>
+</section>
+</main>
+<footer><a href="https://www.complete.tech" rel="noreferrer">Built by CompleteTech LLC · Innovation at Every Integration</a><span><a href="https://www.complete.tech" rel="noreferrer">www.complete.tech</a> · @CompleteTechLLC · 1-844-TECH-WIN</span></footer>
+<script>
+const theme = document.querySelector("#theme");
+theme.value = mode;
+theme.addEventListener("change", () => apply(theme.value));
+const filter = document.querySelector("#filter");
+filter.addEventListener("change", () => {
+  let visible = 0;
+  for (const entry of document.querySelectorAll(".case")) {
+    entry.hidden = filter.value !== "all" && filter.value !== entry.dataset.state;
+    if (!entry.hidden) visible++;
+  }
+  document.querySelector("#shown").textContent = visible + (visible === 1 ? " profile" : " profiles");
+});
+</script>
+</body></html>
