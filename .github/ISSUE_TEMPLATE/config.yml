@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshoot OpenClaw Device Lab
+    url: https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/blob/main/SUPPORT.md
+    about: Find the first failed check and learn which details are safe to share.
+  - name: Verify a replay
+    url: https://github.com/CompleteTech-Hackathon-Submissions/openclaw-device-lab/blob/main/docs/RUNBOOK.md
+    about: Run the isolated workflow, check the receipt and read the offline report.

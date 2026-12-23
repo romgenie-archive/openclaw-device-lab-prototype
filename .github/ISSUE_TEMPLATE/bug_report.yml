@@ -1,0 +1,56 @@
+name: Report a bug
+description: Reproduce an unexpected result in the planner, Gateway, policy check, SSH sandbox or report.
+title: "[Bug] "
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **CompleteTech LLC · OpenClaw Device Lab**
+
+        Use a synthetic example and report the first step that failed. For a possible vulnerability, contact a repository maintainer privately instead of opening an issue.
+  - type: dropdown
+    id: step
+    attributes:
+      label: Where did the failure start?
+      options:
+        - Installation or isolated Gateway startup
+        - Device probe or memory estimate
+        - OpenShell inventory read or write denial
+        - Recipe compilation or config validation
+        - SSH staging or receipt verification
+        - Saved evidence or HTML report
+        - Other or unknown
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Revision and runtime
+      description: Include the tested commit and relevant software versions if known.
+      placeholder: OpenClaw 2026.12.17, Node 24.24.0, Python 3.11
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Start from a repository example. Describe each step and any changes to the synthetic inputs.
+      placeholder: |
+        1. Start the default scripted replay.
+        2. Wait for the isolated SSH service to restart.
+        3. Check the receipt after reconnecting.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened, and what did you expect?
+      description: Summarize the result in your own words. Include a short error class if useful.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I left out personal data, host identifiers, credentials, prompts, logs and run files.
+          required: true

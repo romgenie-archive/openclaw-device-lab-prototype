@@ -43,3 +43,9 @@ Each new session now reserves a private sequential folder before dispatch. An in
 The [report generator](scripts/report.py) checks the original digest and results before generating a standalone report. It omits the raw model response, operator message, device identifiers, secret values and machine-specific receipt. The [runbook](docs/RUNBOOK.md) and [private submission plan](docs/CHALLENGE.md) distinguish independent model sessions from replay, record remaining checks and credit the software used.
 
 All 46 standard-library tests passed, including the new numbering and report tests. The five isolated OpenShell tests and five SSH tests passed. Offline headless Chromium checks covered the bridged laptop, scripted sandbox and deferred reports in light and dark modes at 320 and 1,440 pixels, including keyboard navigation and filters. The first browser launcher needed an explicit installed Chromium path. A script-based wait violated the page policy, so the check now waits on the resolved theme element. The policy stayed intact.
+
+## 007 · 23 December 2026 UTC · GitHub discovery and triage
+
+Updated the GitHub About description and eight topics. Applied the [label reference](.github/labels.json) to the private repository. Renamed eight aliases in place, kept two matching labels and added 43. GitHub returned all 53 names, colors and descriptions as expected. Existing label identities survived the renames.
+
+Added [three issue forms](.github/ISSUE_TEMPLATE), a pull request checklist, [triage examples](docs/TRIAGE.md), [contribution steps](CONTRIBUTING.md), [support](SUPPORT.md) and [private reporting instructions](SECURITY.md). The forms ask for synthetic examples and keep machine identifiers and private run data out of issues.

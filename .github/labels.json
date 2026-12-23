@@ -1,0 +1,267 @@
+[
+  {
+    "name": "type:bug",
+    "color": "1d76db",
+    "description": "Type: something is broken or behaves incorrectly"
+  },
+  {
+    "name": "type:feature",
+    "color": "1d76db",
+    "description": "Type: new capability or enhancement"
+  },
+  {
+    "name": "type:docs",
+    "color": "1d76db",
+    "description": "Type: documentation, README or examples"
+  },
+  {
+    "name": "type:maintenance",
+    "color": "1d76db",
+    "description": "Type: refactor, tooling, CI or dependency upkeep"
+  },
+  {
+    "name": "type:security",
+    "color": "1d76db",
+    "description": "Type: security hardening; report vulnerabilities privately per SECURITY.md"
+  },
+  {
+    "name": "type:research",
+    "color": "1d76db",
+    "description": "Type: investigation or evidence needed before implementation"
+  },
+  {
+    "name": "type:question",
+    "color": "1d76db",
+    "description": "Type: question or request for information"
+  },
+  {
+    "name": "type:accessibility",
+    "color": "1d76db",
+    "description": "Type: accessibility barrier or improvement"
+  },
+  {
+    "name": "priority:p0",
+    "color": "b60205",
+    "description": "Priority: immediate; security, data loss or release blocker"
+  },
+  {
+    "name": "priority:p1",
+    "color": "d93f0b",
+    "description": "Priority: major functional blocker or shared prerequisite"
+  },
+  {
+    "name": "priority:p2",
+    "color": "fbca04",
+    "description": "Priority: important planned work"
+  },
+  {
+    "name": "priority:p3",
+    "color": "c2e0c6",
+    "description": "Priority: lower-impact enhancement or maintenance"
+  },
+  {
+    "name": "status:needs-triage",
+    "color": "f9d0c4",
+    "description": "Status: new; needs review and labels"
+  },
+  {
+    "name": "status:ready",
+    "color": "f9d0c4",
+    "description": "Status: triaged and ready to work on"
+  },
+  {
+    "name": "status:blocked",
+    "color": "f9d0c4",
+    "description": "Status: waiting on another issue, decision or dependency"
+  },
+  {
+    "name": "status:needs-review",
+    "color": "f9d0c4",
+    "description": "Status: work done; needs review or verification"
+  },
+  {
+    "name": "status:deferred",
+    "color": "f9d0c4",
+    "description": "Status: valid but intentionally postponed"
+  },
+  {
+    "name": "resolution:duplicate",
+    "color": "cfd3d7",
+    "description": "Resolution: already tracked in another issue or pull request"
+  },
+  {
+    "name": "resolution:invalid",
+    "color": "cfd3d7",
+    "description": "Resolution: not a valid issue for this repository"
+  },
+  {
+    "name": "resolution:wont-fix",
+    "color": "cfd3d7",
+    "description": "Resolution: will not be worked on"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Good for newcomers"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed"
+  },
+  {
+    "name": "dependencies",
+    "color": "0366d6",
+    "description": "Pull requests that update a dependency file"
+  },
+  {
+    "name": "area:openclaw",
+    "color": "5319e7",
+    "description": "Area: check Gateway startup, agent profiles and session history."
+  },
+  {
+    "name": "area:plugin",
+    "color": "5319e7",
+    "description": "Area: check tool registration, input schemas and the five native calls."
+  },
+  {
+    "name": "area:model-bridge",
+    "color": "5319e7",
+    "description": "Area: verify the model route, effort setting and numbered request and response files."
+  },
+  {
+    "name": "area:inventory",
+    "color": "5319e7",
+    "description": "Area: collect the eight device fields and preserve unknown capabilities."
+  },
+  {
+    "name": "area:planner",
+    "color": "5319e7",
+    "description": "Area: check memory reserves, context, thread limits and when preparation must stop."
+  },
+  {
+    "name": "area:config",
+    "color": "5319e7",
+    "description": "Area: render loopback profiles and verify the file loaded by the OpenClaw CLI."
+  },
+  {
+    "name": "area:openshell",
+    "color": "5319e7",
+    "description": "Area: verify the NVIDIA OpenShell policy allows catalog reads and denies writes."
+  },
+  {
+    "name": "area:sandbox",
+    "color": "5319e7",
+    "description": "Area: verify Bubblewrap isolates files, processes and private loopback traffic."
+  },
+  {
+    "name": "area:ssh",
+    "color": "5319e7",
+    "description": "Area: check host key pinning, restricted commands and atomic plan staging."
+  },
+  {
+    "name": "area:reconnect",
+    "color": "5319e7",
+    "description": "Area: compare the original receipt after a sandbox disconnect without staging twice."
+  },
+  {
+    "name": "area:remote-check",
+    "color": "5319e7",
+    "description": "Area: verify the approved host checks one exact configuration in a temporary profile."
+  },
+  {
+    "name": "area:install",
+    "color": "5319e7",
+    "description": "Area: reproduce a clean non-root install and validate dependency pins."
+  },
+  {
+    "name": "area:reports",
+    "color": "5319e7",
+    "description": "Area: check offline reports, device filters, keyboard controls and theme changes."
+  },
+  {
+    "name": "area:ci",
+    "color": "5319e7",
+    "description": "Area: maintain GitHub Actions checks and the local integration suites."
+  },
+  {
+    "name": "platform:linux",
+    "color": "005add",
+    "description": "Platform · Check Linux namespaces, cgroup limits, CPU affinity or NixOS compatibility."
+  },
+  {
+    "name": "platform:macos",
+    "color": "005add",
+    "description": "Platform · Check macOS device observations, ARM64 profiles and available memory."
+  },
+  {
+    "name": "platform:windows",
+    "color": "005add",
+    "description": "Platform · Check Windows platform roles, logical CPU counts and available memory."
+  },
+  {
+    "name": "backend:cpu",
+    "color": "00a7fd",
+    "description": "Backend · Check CPU fallback, thread limits and plans for unknown accelerators."
+  },
+  {
+    "name": "backend:cuda",
+    "color": "00a7fd",
+    "description": "Backend · Check CUDA eligibility on Linux or Windows, including low VRAM cases."
+  },
+  {
+    "name": "backend:rocm",
+    "color": "00a7fd",
+    "description": "Backend · Check ROCm eligibility against the Linux profile and reported GPU memory."
+  },
+  {
+    "name": "backend:metal",
+    "color": "00a7fd",
+    "description": "Backend · Check Metal eligibility on Apple silicon against the shared memory budget."
+  },
+  {
+    "name": "evidence:replay",
+    "color": "001f3f",
+    "description": "Evidence · Reproduce a scripted Gateway turn and compare the expected digest."
+  },
+  {
+    "name": "evidence:model",
+    "color": "001f3f",
+    "description": "Evidence · Trace a fresh model decision through its actual arguments and tool results."
+  },
+  {
+    "name": "evidence:device",
+    "color": "001f3f",
+    "description": "Evidence · Record what an authorized physical device check actually established."
+  },
+  {
+    "name": "evidence:integrity",
+    "color": "001f3f",
+    "description": "Evidence · Check saved digests, event order and receipts against independent records."
+  },
+  {
+    "name": "evidence:privacy",
+    "color": "001f3f",
+    "description": "Evidence · Exclude credentials, identifiers, prompts and private responses from shared outputs."
+  },
+  {
+    "name": "challenge:workshop-wonders",
+    "color": "ffc300",
+    "description": "Challenge · Show judges how OpenClaw automates setup and how to reproduce the workflow."
+  },
+  {
+    "name": "challenge:north-pole-security",
+    "color": "ffc300",
+    "description": "Challenge · Show OpenShell allowing reads and blocking writes, then verify survey completion."
+  },
+  {
+    "name": "challenge:demo",
+    "color": "ffc300",
+    "description": "Challenge · Prepare a short video with synthetic profiles and verified sandbox outcomes."
+  },
+  {
+    "name": "challenge:dev-post",
+    "color": "ffc300",
+    "description": "Challenge · Check the DEV template, tag, credits, disclosures and judge instructions."
+  }
+]

@@ -1,0 +1,55 @@
+name: Check device compatibility
+description: Investigate an unexpected setup decision using a synthetic hardware profile.
+title: "[Device] "
+labels: ["type:research", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **CompleteTech LLC · OpenClaw Device Lab**
+
+        Choose a close example in `examples/devices.json`. Describe only the changes needed to show the problem. The passive probe leaves accelerator support unknown by design.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platform does the example represent?
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other or unknown
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: What synthetic inputs trigger the decision?
+      description: Give the example name and changed fields. Express RAM and VRAM in MiB. Keep missing values unknown.
+      placeholder: Use small-gpu with 8,192 MiB of VRAM and the reference recipe.
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Which decision did the planner return?
+      options:
+        - prepare
+        - defer
+        - inspect
+        - No decision
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: Which decision or setting needs review?
+      description: Explain the expected backend, thread cap, context size or reason to stop. Distinguish estimates from measured behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I used synthetic inputs and omitted real device records, credentials, prompts and run files.
+          required: true
